@@ -1,0 +1,23 @@
+PYTHONHASHSEED=1094374924
+F                                                                                            [100%]
+============================================ FAILURES =============================================
+_______________________ test_first_customer_in_the_queue_gets_the_last_copy _______________________
+
+    def test_first_customer_in_the_queue_gets_the_last_copy():
+        shop = Bookstore({'A': 1})
+        waiting = {'ayse', 'mert'}              # a set does not remember who was first
+        for customer in waiting:
+            try:
+                shop.place(customer, 'A', 1, 1000)
+            except ValueError:
+                pass                            # sold out
+>       assert list(shop.orders) == ['ayse']
+E       AssertionError: assert ['mert'] == ['ayse']
+E         
+E         At index 0 diff: 'mert' != 'ayse'
+E         Use -v to get more diff
+
+demos\flaky\flaky_before.py:16: AssertionError
+===================================== short test summary info =====================================
+FAILED demos/flaky/flaky_before.py::test_first_customer_in_the_queue_gets_the_last_copy - Asserti...
+1 failed in 0.23s

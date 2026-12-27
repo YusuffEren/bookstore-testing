@@ -1,0 +1,9 @@
+evidence/01_baseline/coverage.xml
+  statement 30/50 = 60.00%
+  branch    11/26 = 42.31%
+evidence/02_defects/coverage.xml
+  statement 50/50 = 100.00%
+  branch    26/26 = 100.00%
+evidence/04_coverage/coverage.xml
+  statement 50/50 = 100.00%
+  branch    26/26 = 100.00%
