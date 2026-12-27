@@ -60,6 +60,16 @@ def test_successful_order_updates_stock_total_and_status(shop):
     assert shop.stock == {'A': 2, 'B': 1, 'C': 0}
 
 
+# Added after mutation round 1: mutants M45, M46 and M47 changed a default flag
+# to True and survived, because no test checked the total of an order placed
+# without flags.  Such an order is a plain one: no discount, standard shipping.
+
+@pytest.mark.req('OR-3', 'PR-3', 'PR-5')
+def test_order_without_flags_is_priced_as_a_plain_order(shop):
+    # 2 * 2000 = 4000; no discount; standard shipping 1000
+    assert shop.place('O1', 'A', 2, 2000) == 5000
+
+
 # OR-4 / OR-5: valid transitions
 
 @pytest.mark.req('OR-4')

@@ -1,0 +1,69 @@
+M01 bookstore/pricing.py:2   survived  killed    if subtotal < 0:  =>  if subtotal <= 0:
+M02 bookstore/pricing.py:2   killed    killed    if subtotal < 0:  =>  if subtotal >= 0:
+M03 bookstore/pricing.py:2   survived  killed    if subtotal < 0:  =>  if subtotal < 1:
+M04 bookstore/pricing.py:2   survived  killed    if subtotal < 0:  =>  if subtotal < -1:
+M05 bookstore/pricing.py:4   survived  killed    if premium and subtotal >= 10000:  =>  if premium or subtotal >= 10000:
+M06 bookstore/pricing.py:4   survived  killed    if premium and subtotal >= 10000:  =>  if premium and subtotal > 10000:
+M07 bookstore/pricing.py:4   survived  killed    if premium and subtotal >= 10000:  =>  if premium and subtotal < 10000:
+M08 bookstore/pricing.py:4   survived  killed    if premium and subtotal >= 10000:  =>  if premium and subtotal >= 10001:
+M09 bookstore/pricing.py:4   survived  killed    if premium and subtotal >= 10000:  =>  if premium and subtotal >= 9999:
+M10 bookstore/pricing.py:5   survived  killed    return 15  =>  return 16
+M11 bookstore/pricing.py:5   survived  killed    return 15  =>  return 14
+M12 bookstore/pricing.py:6   survived  killed    if premium:  =>  if not premium:
+M13 bookstore/pricing.py:7   survived  killed    return 10  =>  return 11
+M14 bookstore/pricing.py:7   survived  killed    return 10  =>  return 9
+M15 bookstore/pricing.py:8   survived  killed    if coupon:  =>  if not coupon:
+M16 bookstore/pricing.py:9   survived  killed    return 5  =>  return 6
+M17 bookstore/pricing.py:9   survived  killed    return 5  =>  return 4
+M18 bookstore/pricing.py:10  survived  killed    return 0  =>  return 1
+M19 bookstore/pricing.py:10  survived  killed    return 0  =>  return -1
+M20 bookstore/pricing.py:14  survived  killed    if subtotal < 0:  =>  if subtotal <= 0:
+M21 bookstore/pricing.py:14  killed    killed    if subtotal < 0:  =>  if subtotal >= 0:
+M22 bookstore/pricing.py:14  survived  killed    if subtotal < 0:  =>  if subtotal < 1:
+M23 bookstore/pricing.py:14  survived  killed    if subtotal < 0:  =>  if subtotal < -1:
+M24 bookstore/pricing.py:16  survived  killed    if subtotal >= 15000:  =>  if subtotal > 15000:
+M25 bookstore/pricing.py:16  killed    killed    if subtotal >= 15000:  =>  if subtotal < 15000:
+M26 bookstore/pricing.py:16  survived  killed    if subtotal >= 15000:  =>  if subtotal >= 15001:
+M27 bookstore/pricing.py:16  survived  killed    if subtotal >= 15000:  =>  if subtotal >= 14999:
+M28 bookstore/pricing.py:17  survived  killed    return 0  =>  return 1
+M29 bookstore/pricing.py:17  survived  killed    return 0  =>  return -1
+M30 bookstore/pricing.py:18  killed    killed    if premium:  =>  if not premium:
+M31 bookstore/pricing.py:19  survived  killed    return 500  =>  return 501
+M32 bookstore/pricing.py:19  survived  killed    return 500  =>  return 499
+M33 bookstore/pricing.py:20  killed    killed    if express:  =>  if not express:
+M34 bookstore/pricing.py:21  survived  killed    return 1500  =>  return 1501
+M35 bookstore/pricing.py:21  survived  killed    return 1500  =>  return 1499
+M36 bookstore/pricing.py:22  killed    killed    return 1000  =>  return 1001
+M37 bookstore/pricing.py:22  killed    killed    return 1000  =>  return 999
+M38 bookstore/pricing.py:26  survived  killed    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100  =>  discount = subtotal + discount_rate(subtotal, premium, coupon) // 100
+M39 bookstore/pricing.py:26  survived  killed    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100  =>  discount = subtotal * discount_rate(subtotal, premium, coupon) / 100
+M40 bookstore/pricing.py:26  survived  killed    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100  =>  discount = subtotal * discount_rate(subtotal, premium, coupon) * 100
+M41 bookstore/pricing.py:26  survived  killed    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100  =>  discount = subtotal * discount_rate(subtotal, premium, coupon) // 101
+M42 bookstore/pricing.py:26  survived  killed    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100  =>  discount = subtotal * discount_rate(subtotal, premium, coupon) // 99
+M43 bookstore/pricing.py:27  survived  killed    return subtotal - discount + shipping_fee(subtotal, premium, express)  =>  return subtotal + discount + shipping_fee(subtotal, premium, express)
+M44 bookstore/pricing.py:27  survived  killed    return subtotal - discount + shipping_fee(subtotal, premium, express)  =>  return subtotal - discount - shipping_fee(subtotal, premium, express)
+M45 bookstore/orders.py:8   survived  killed    def place(self, order_id, sku, quantity, unit_price, premium=False,  =>  def place(self, order_id, sku, quantity, unit_price, premium=True,
+M46 bookstore/orders.py:9   survived  killed    coupon=False, express=False):  =>  coupon=True, express=False):
+M47 bookstore/orders.py:9   survived  killed    coupon=False, express=False):  =>  coupon=False, express=True):
+M48 bookstore/orders.py:10  killed    killed    if order_id in self.orders:  =>  if order_id not in self.orders:
+M49 bookstore/orders.py:12  killed    killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku in self.stock or quantity <= 0 or unit_price <= 0:
+M50 bookstore/orders.py:12  survived  killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock and quantity <= 0 or unit_price <= 0:
+M51 bookstore/orders.py:12  survived  killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock or quantity < 0 or unit_price <= 0:
+M52 bookstore/orders.py:12  killed    killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock or quantity > 0 or unit_price <= 0:
+M53 bookstore/orders.py:12  survived  killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock or quantity <= 1 or unit_price <= 0:
+M54 bookstore/orders.py:12  survived  killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock or quantity <= -1 or unit_price <= 0:
+M55 bookstore/orders.py:12  survived  killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock or quantity <= 0 and unit_price <= 0:
+M56 bookstore/orders.py:12  survived  killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock or quantity <= 0 or unit_price < 0:
+M57 bookstore/orders.py:12  killed    killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock or quantity <= 0 or unit_price > 0:
+M58 bookstore/orders.py:12  survived  killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock or quantity <= 0 or unit_price <= 1:
+M59 bookstore/orders.py:12  survived  killed    if sku not in self.stock or quantity <= 0 or unit_price <= 0:  =>  if sku not in self.stock or quantity <= 0 or unit_price <= -1:
+M60 bookstore/orders.py:14  survived  killed    if quantity > self.stock[sku]:  =>  if quantity >= self.stock[sku]:
+M61 bookstore/orders.py:14  killed    killed    if quantity > self.stock[sku]:  =>  if quantity <= self.stock[sku]:
+M62 bookstore/orders.py:16  survived  killed    total = order_total(quantity * unit_price, premium, coupon, express)  =>  total = order_total(quantity + unit_price, premium, coupon, express)
+M63 bookstore/orders.py:17  killed    killed    self.stock[sku] -= quantity  =>  self.stock[sku] += quantity
+M64 bookstore/orders.py:24  survived  killed    if order['status'] != 'PLACED':  =>  if order['status'] == 'PLACED':
+M65 bookstore/orders.py:30  survived  killed    if order['status'] != 'PLACED':  =>  if order['status'] == 'PLACED':
+M66 bookstore/orders.py:32  survived  killed    self.stock[order['sku']] += order['quantity']  =>  self.stock[order['sku']] -= order['quantity']
+
+starter: 66 mutants, 13 killed, 53 survived, 0 invalid, 0 timeout, score before equivalence review = 19.7%
+expanded: 66 mutants, 66 killed, 0 survived, 0 invalid, 0 timeout, score before equivalence review = 100.0%
